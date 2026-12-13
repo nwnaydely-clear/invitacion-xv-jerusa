@@ -169,6 +169,8 @@ function abrir(a, esVideo) {
   e.controls = true; e.allow = 'autoplay; fullscreen';
   $('#vcont').replaceChildren(e); ver($('#visor'));
   viendo = a; ver($('#vborrar'), puedeBorrar(a));
+  bajar.href = demo ? a.url : `https://drive.google.com/uc?export=download&id=${a.id}`;
+  bajar.download = esVideo ? 'video-xv-jerusa' : 'foto-xv-jerusa';
   if (musica && esVideo) musica.pause();
 }
 $('#vcerrar').onclick = () => { $('#vcont').replaceChildren(); ver($('#visor'), false); sonar(); };
@@ -180,6 +182,9 @@ const guardarMias = () => { try { localStorage.setItem('mias', JSON.stringify(mi
 const claveDuena = () => { try { return sessionStorage.getItem('clave') || ''; } catch { return ''; } };
 const puedeBorrar = a => demo || !!mias[a.id] || !!claveDuena();
 let viendo = null;
+const bajar = document.createElement('a');
+bajar.className = 'btn'; bajar.textContent = 'Descargar'; bajar.target = '_blank'; bajar.rel = 'noopener';
+$('#vborrar').before(bajar);
 $('#vborrar').onclick = async () => {
   const a = viendo, b = $('#vborrar');
   if (!a || !confirm('¿Eliminar este archivo del álbum?')) return;
