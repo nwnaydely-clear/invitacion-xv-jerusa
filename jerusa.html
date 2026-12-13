@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>El libro de Jerusa</title>
+<link rel="stylesheet" href="estilo.css">
+<style>li{list-style:none;border-bottom:1px solid var(--oro);padding:8px 0}</style>
+</head>
+<body>
+<main id="marco">
+  <section>
+    <h2>El libro de Jerusa</h2>
+    <form id="entrar"><input type="password" id="clave" placeholder="Tu contraseña" required><button class="btn">Entrar</button><p class="aviso" id="aviso"></p></form>
+    <div id="dentro" hidden>
+      <div class="libro" id="libro"><div class="pagina" id="pagina"></div></div>
+      <button class="btn" id="antes">‹</button> <span id="num"></span> <button class="btn" id="despues">›</button>
+      <h2 style="margin-top:30px">Confirmados</h2>
+      <p id="total"></p><ul id="lista"></ul>
+      <a class="btn" href="index.html#album">Ver el álbum</a>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script><script src="comun.js"></script>
+<script>
+const libro = crearLibro($('#libro'), $('#pagina'), $('#num'));
+$('#antes').onclick = () => libro.pasar(-1);
+$('#despues').onclick = () => libro.pasar(1);
+$('#entrar').onsubmit = async e => {
+  e.preventDefault(); $('#aviso').textContent = 'Abriendo…';
+  try {
+    const r = demo ? {firmas: [], confirmados: []} : await api('privado', {clave: $('#clave').value});
+    try { sessionStorage.setItem('clave', $('#clave').value); } catch {}
+    $('#entrar').hidden = true; $('#dentro').hidden = false;
+    libro.cargar(r.firmas);
+    $('#total').textContent = `Personas que asistirán: ${r.confirmados.filter(c => c.asiste.startsWith('Sí')).reduce((s,c) => s + Number(c.personas), 0)}`;
+    $('#lista').replaceChildren(...r.confirmados.map(c => { const li = document.createElement('li'); li.textContent = `${c.nombre} · ${c.asiste} (${c.personas})`; return li; }));
+  } catch { $('#aviso').textContent = 'Contraseña incorrecta o sin conexión.'; }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR del álbum</title>
+<link rel="stylesheet" href="estilo.css">
+<style>#qr{display:inline-block;padding:16px;background:#fff;border:4px double var(--oro)}@media print{body{background:#fff}}</style>
+</head>
+<body>
+<main id="marco"><section>
+  <p class="filete">✦ ❦ ✦</p>
+  <h2>El álbum de Jerusa</h2>
+  <p>Escanea y comparte tus fotos y videos</p><br>
+  <div id="qr"></div><br><br>
+  <button class="btn" onclick="print()">Imprimir</button>
+</section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>new QRCode(document.getElementById('qr'), {text: new URL('index.html#album', location.href).href, width: 220, height: 220});</script>
+</body>
+</html>

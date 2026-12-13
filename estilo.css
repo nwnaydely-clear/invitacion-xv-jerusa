@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&display=swap');
+:root{--vino:#6e0f1f;--vino2:#43060f;--oro:#b8924a;--oro2:#f4d4d9;--crema:#f7f0e4;--tinta:#4a1620;--rosa:#f4d4d9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 30%,var(--vino),var(--vino2) 75%) fixed;font-family:'Cormorant Garamond',Georgia,serif;color:var(--tinta);min-height:100vh;font-size:19px}
+#marco{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--crema);box-shadow:0 0 50px #000a;position:relative;overflow:hidden}
+section{padding:42px 26px;text-align:center;position:relative}
+section.oscura{background:linear-gradient(var(--vino),var(--vino2));color:var(--crema)}
+h1,h2{font-family:'Cinzel Decorative',Georgia,serif;font-weight:700}
+h2{font-size:1.35rem;color:var(--vino);margin-bottom:18px}
+.oscura h2{color:var(--oro2)}
+.nombre{font-family:'Pinyon Script',cursive;font-size:5rem;font-weight:400;line-height:1.1;color:var(--vino);text-shadow:0 1px 0 var(--oro2)}
+.filete{color:var(--oro);letter-spacing:8px;margin:12px 0}
+.btn{display:inline-block;border:2px solid var(--oro);background:linear-gradient(#8c1a2c,#5e0b19);color:var(--oro2);font:700 1.05rem 'Cormorant Garamond',Georgia,serif;letter-spacing:1px;padding:13px 26px;border-radius:40px;cursor:pointer;text-decoration:none;margin:8px 4px;box-shadow:0 4px 12px #0005}
+.btn:disabled{opacity:.5}
+input,textarea,select{width:100%;margin:7px 0;padding:12px;border:1px solid var(--oro);border-radius:8px;background:#fffaf0;font:500 1.05rem 'Cormorant Garamond',Georgia,serif;color:var(--tinta)}
+.aviso{min-height:1.4em;margin-top:8px;font-style:italic}
+/* libro */
+.libro{perspective:1400px;height:330px;margin:6px 0 10px}
+.pagina{width:100%;height:100%;background:linear-gradient(90deg,#d9c59c,#fbf3df 9%,#f8edd2);border:2px solid var(--oro);border-radius:4px 14px 14px 4px;box-shadow:6px 6px 0 #7a5a2e,10px 10px 18px #0007;padding:30px 24px;display:flex;flex-direction:column;justify-content:center;transform-origin:left center;color:var(--tinta);overflow:auto;overflow-wrap:anywhere}
+.pagina p{font-style:italic;font-size:1.25rem;white-space:pre-wrap}
+.pagina b{font-family:'Pinyon Script',cursive;font-size:2rem;font-weight:400;color:var(--vino);margin-top:14px}
+.pagina.sale{animation:sale .35s ease-in forwards}
+.pagina.entra{animation:entra .35s ease-out}
+@keyframes sale{to{transform:rotateY(-90deg);filter:brightness(.7)}}
+@keyframes entra{from{transform:rotateY(-90deg);filter:brightness(.7)}}

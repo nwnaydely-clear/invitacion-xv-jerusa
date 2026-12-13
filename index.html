@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis XV · Jerusa</title>
+<meta property="og:title" content="Jerusa · Mis XV años">
+<meta property="og:description" content="Tienes una carta sellada. Ábrela.">
+<meta property="og:image" content="https://TU-SITIO.netlify.app/vista.jpg">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.pantalla{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.oculto{display:none!important}
+#carta{background:#2a070f;container-type:size;overflow:hidden;cursor:pointer;display:block}
+#escena{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,56.25cqh);aspect-ratio:9/16;background:url(img/cortina.jpg) center/100% 100%;perspective:1100px}
+.mano{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;filter:drop-shadow(0 9px 9px #0008);transition:transform 1.7s cubic-bezier(.5,0,.2,1) .5s}
+#sobre{position:absolute;left:11.64%;top:36.09%;width:78.04%;height:28.72%;filter:drop-shadow(0 14px 14px #0009);transform-style:preserve-3d}
+#sobre>div,#cerrado{position:absolute;inset:0;width:100%;height:100%;background:url(img/sobre.jpg) center/100% 100%}
+#cerrado{z-index:4;transition:opacity .35s ease .15s}
+#sobre .fondo{filter:brightness(.55)}
+#sobre .hoja{inset:8% 7%;width:auto;height:auto;background:url(img/marfil.jpg) center/cover;border:1px solid var(--oro);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--vino);transition:transform 1.3s ease 1.3s}
+.hoja b{font:400 3.2rem 'Pinyon Script',cursive}
+#sobre .bolsillo{z-index:2;clip-path:polygon(0 10%,10% 21%,20% 35%,32% 48%,40% 57%,50% 61%,60% 57%,68% 48%,80% 35%,90% 21%,100% 10%,100% 100%,0 100%)}
+#sobre .solapa{z-index:3;clip-path:polygon(0 0,100% 0,100% 10%,90% 21%,80% 35%,68% 48%,60% 57%,50% 61%,40% 57%,32% 48%,20% 35%,10% 21%,0 10%);transform-origin:top;transition:transform .9s ease .45s,z-index 0s linear .9s}
+#sello{position:absolute;left:36.9%;top:34.5%;width:28.5%;aspect-ratio:171/162;z-index:5;border:0;background:url(img/sello.webp) center/contain no-repeat;color:#7a5314;font:400 min(14vw,3.9rem)/1 'Pinyon Script',cursive;text-shadow:0 1px 0 #ffe9a8,0 -1px 0 #5d3d0c;cursor:pointer;transition:.5s;animation:late 1.8s infinite}
+@keyframes late{50%{scale:1.07}}
+#toca{position:absolute;left:0;right:0;top:82%;z-index:7;color:var(--rosa);font-style:italic;font-size:1.4rem;text-shadow:0 2px 8px #000}
+.roto #sello{opacity:0;transform:scale(1.5) rotate(20deg);animation:none;pointer-events:none}
+.roto #toca,.roto #cerrado{opacity:0}
+.roto .solapa{transform:rotateX(178deg);z-index:0!important}
+.roto .hoja{transform:translateY(-72%)}
+.roto .mano1{transform:translate(-80%,-25%) rotate(-14deg)}
+.roto .mano2{transform:translate(-80%,25%) rotate(14deg)}
+#cine{background:#000}
+#cine video{width:100%;height:100%;object-fit:cover}
+#saltar{position:absolute;right:12px;bottom:14px;background:#0007;color:#fff;border:0;border-radius:20px;padding:7px 14px}
+#destello{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(#fff,#ffefbb 45%,#e8c56a);transition:opacity .7s}
+
+img.deco{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 5px #0004);z-index:2}
+img.encaje{position:absolute;pointer-events:none;z-index:0}
+section>*:not(.deco):not(.encaje):not(.borde){position:relative;z-index:1}
+section{overflow:hidden}
+.claro{background:#f6f1e6 url(img/marfil.jpg) center top/100% auto}
+.vino{background:#4f0d16 url(img/fondo_vino.jpg) center top/100% auto;color:var(--crema)}
+.vino h2{color:var(--rosa)}
+h2{font:400 2.7rem/1.15 'Pinyon Script',cursive}
+.cenefa{height:66px;margin:-18px 0;background:url(img/cenefa.webp) center/auto 100% repeat-x;position:relative;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 6px #0006)}
+.borde{position:absolute;top:0;bottom:0;width:66px;background:url(img/dorado.webp) left top/100% auto repeat-y}
+#portada{padding:26px 8px 110px}
+#portada .retrato{display:block;width:100%}
+.kicker{font:700 1.5rem 'Cinzel Decorative',serif;color:var(--vino);letter-spacing:2px;text-shadow:0 0 10px #fff,0 0 10px #fff}
+.frase{margin:14px 14px 0;padding:14px;background:#fffaf0d9;border:1px solid var(--oro);border-radius:14px;font-style:italic}
+.calendario{position:relative;width:100%;margin:0 auto 6px;color:var(--tinta);container-type:inline-size}
+.calendario>img{display:block;width:100%;filter:drop-shadow(0 10px 14px #0008)}
+.hojames{position:absolute;left:17%;right:17%;top:22%;height:45%;display:flex;flex-direction:column;justify-content:center}
+.hojames h3{font:400 10cqw 'Pinyon Script',cursive;color:var(--vino)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;font-size:4.2cqw}
+.cal span{height:7.4cqw;display:grid;place-items:center}
+.cal small{color:var(--vino);font-weight:700}
+.cal .dia{position:relative;border-radius:50%;width:9cqw;height:9cqw;margin:-1cqw auto;background:url(retrato.jpg) 52% 25%/220%;border:2px solid var(--vino);color:transparent;animation:late 1.8s infinite}
+.cal .dia:after{content:"♥";position:absolute;right:-5px;bottom:-8px;color:var(--vino);font-size:5cqw}
+.tarjeta{background:#fffaf0ee;color:var(--tinta);border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-9px;border-radius:16px;padding:28px 22px;box-shadow:0 10px 24px #0005}
+.tarjeta h2{color:var(--vino)}
+#contador{display:flex;justify-content:center;gap:9px}
+#contador div{width:74px;background:#0003;padding:12px 0;border:1px solid var(--oro);border-radius:40px 40px 8px 8px;font-size:.8rem}
+#contador b{display:block;font:700 1.7rem 'Cinzel Decorative',serif;color:var(--oro2)}
+#visor{background:#000e;z-index:20;padding:12px}
+#visor iframe,#visor img,#visor video{width:100%;height:78%;border:0;object-fit:contain}
+#petalos i{position:fixed;top:-20px;width:13px;height:17px;background:#c4566a;border-radius:70% 0 70% 0;pointer-events:none;z-index:5;animation:cae linear infinite;opacity:.75}
+@keyframes cae{to{transform:translate(60px,108vh) rotate(500deg)}}
+
+/* etiquetas doradas */
+.etiqueta{container-type:inline-size;width:100%;color:var(--tinta)}
+.etiqueta>div{display:flex;flex-direction:column;align-items:center;justify-content:center;background:center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px #0006);padding:9cqw 11cqw}
+.lugar>div{aspect-ratio:774/831;background-image:url(img/etiqueta_lugar.webp)}
+.pasee>div{min-height:124cqw;background-image:url(img/etiqueta_pase.webp);padding:11cqw 12cqw}
+.etiqueta h2{color:var(--vino);font-size:10.5cqw;margin:0 0 2cqw}
+.etiqueta p{font-size:4.8cqw;line-height:1.3}
+.etiqueta .btn{font-size:4.4cqw;padding:2.4cqw 5cqw;margin:2cqw 1cqw 0}
+.etiqueta input,.etiqueta select{margin:1.4cqw 0;padding:2.4cqw 3cqw;font-size:4.6cqw}
+.etiqueta form{width:100%}
+.etiqueta .aviso{font-size:4cqw;margin-top:1cqw}
+/* libro: la mano queda quieta, la tarjeta se mueve */
+.escena-libro{position:relative;width:100%;aspect-ratio:736/903;container-type:inline-size;perspective:900px}
+.carta-movil,.carta-movil>img,.mano-libro{position:absolute;inset:0;width:100%;height:100%}
+.mano-libro{pointer-events:none;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.carta-movil{filter:drop-shadow(0 10px 12px #0007);animation:carta 4.5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes carta{0%,100%{rotate:-1.6deg;translate:0 0}50%{rotate:1.6deg;translate:0 -7px}}
+.escena-libro .pagina{position:absolute;left:18%;width:64%;top:21.5%;height:20.5%;background:none;border:0;box-shadow:none;border-radius:0;padding:0;justify-content:safe center}
+.escena-libro .pagina p{font-size:4.6cqw;line-height:1.2}
+.escena-libro .pagina b{font-size:6.6cqw;margin-top:1cqw}
+/* papás y padrinos */
+.padres{container-type:inline-size;width:90%;margin:0 auto}
+.padres>div{aspect-ratio:597/921;background:url(img/ovalo.webp) center/100% 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--crema);filter:drop-shadow(0 10px 14px #0007);padding:0 8cqw}
+.padres h2{font-size:11cqw;color:var(--rosa)}
+.padres p{font-size:5.4cqw;line-height:1.35}
+.padres .con{font-style:italic;margin-bottom:3cqw}
+.padres .filete{margin:2cqw 0;font-size:4cqw}
+/* álbum: un librito, una plantilla por página */
+#album{padding:24px 6px 80px}
+#album .adorno{display:block;width:96px;margin:0 auto 4px}
+#galeria{margin:8px 0;perspective:1600px}
+.mosaico{position:relative;width:100%;aspect-ratio:861/2562;transform-origin:left center}
+.mosaico.sale{animation:sale .35s ease-in forwards}
+.mosaico.entra{animation:entra .35s ease-out}
+.mosaico button{position:absolute;border:0;padding:0;background:center/100% 100% no-repeat;cursor:pointer;filter:drop-shadow(0 6px 8px #0008)}
+.mosaico .foto{position:absolute;display:grid;place-items:center;overflow:hidden;color:var(--vino);font:300 2.2rem/1 sans-serif}
+.mosaico .foto img,.mosaico .foto video{position:absolute;width:100%;height:100%;object-fit:cover}
+.mosaico .foto span{position:absolute;color:#fff;font-size:2rem;text-shadow:0 0 8px #000;z-index:1}
+.mosaico .lazito{position:absolute;pointer-events:none;transform-origin:35% 25%}
+#paginas{display:flex;align-items:center;justify-content:center;gap:8px}
+/* música y movimiento */
+#son{position:fixed;right:max(12px,calc(50% - 203px));bottom:14px;z-index:8;width:44px;height:44px;border-radius:50%;border:2px solid var(--oro);background:var(--vino);color:var(--rosa);font-size:1.3rem;cursor:pointer}
+#son.mudo{opacity:.55;text-decoration:line-through}
+.mece{animation:mece 4s ease-in-out infinite;transform-origin:50% 0}
+.flota{animation:flota 5s ease-in-out infinite}
+.aletea{animation:aletea 1.4s ease-in-out infinite,flota 6s ease-in-out infinite}
+.encaje{animation:encaje 7s ease-in-out infinite}
+.retrato{animation:flota 6s ease-in-out infinite}
+.calendario>img{animation:flota 7s ease-in-out infinite}
+@keyframes mece{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes aletea{0%,100%{scale:1}50%{scale:.72 1}}
+@keyframes encaje{0%,100%{translate:0 0;opacity:1}50%{translate:0 5px;opacity:.88}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="destello"></div>
+<button id="son" class="oculto" aria-label="Activar o silenciar la música">♪</button>
+<div id="petalos"></div>
+
+<div id="carta" class="pantalla">
+  <div id="escena">
+    <div id="sobre">
+      <div class="fondo"></div>
+      <div class="hoja"><b>Jerusa</b><span>Mis XV años</span></div>
+      <div class="bolsillo"></div><div class="solapa"></div>
+      <img id="cerrado" src="img/sobre_cerrado.jpg" alt="">
+      <button id="sello" aria-label="Romper el sello y abrir">J</button>
+    </div>
+    <img class="mano mano1" src="img/mano1.webp" alt="">
+    <img class="mano mano2" src="img/mano2.webp" alt="">
+    <p id="toca">Toca el sello</p>
+  </div>
+</div>
+
+<div id="cine" class="pantalla oculto">
+  <video id="video" src="video.mp4" poster="portada.jpg" playsinline preload="auto"></video>
+  <button id="saltar">Saltar ›</button>
+</div>
+
+<main id="marco" class="oculto">
+  <section id="portada" class="claro">
+    <img class="encaje" src="img/encaje_blanco.webp" alt="" style="right:0;top:0;width:52%;transform:scaleX(-1)">
+    <img class="encaje" src="img/encaje_vino.webp" alt="" style="left:0;bottom:0;width:62%">
+    <img class="retrato" src="img/marco.webp" alt="Jerusa, mis XV años">
+    <p class="kicker">Mis XV años</p>
+    <p class="frase">Las puertas del castillo se abren y una noche de cuento está por comenzar. Me encantaría que la vivas conmigo.</p>
+    <img class="deco aletea" src="img/mariposa.webp" alt="" style="right:8%;bottom:30px;width:23%;transform:rotate(12deg)">
+  </section>
+  <div class="cenefa"></div>
+
+  <section class="claro" style="padding:34px 12px">
+    <div class="padres"><div>
+      <p class="con">Con la bendición de</p>
+      <h2>Mis papás</h2>
+      <p>Arturo Alvites Ventura<br>Isabel Tito Gómez</p>
+      <p class="filete">✦</p>
+      <h2>Mis padrinos</h2>
+      <p>Miqueas Sulca Gómez<br>Carmen Julia<br>Alvites Ventura</p>
+    </div></div>
+  </section>
+  <div class="cenefa"></div>
+
+
+  <section class="vino" style="padding-left:14px;padding-right:14px">
+    <div class="calendario">
+      <img src="img/calendario.webp" alt="">
+      <div class="hojames"><h3>Diciembre 2026</h3>
+        <div class="cal"><small>L</small><small>M</small><small>M</small><small>J</small><small>V</small><small>S</small><small>D</small><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="dia">22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div>
+      </div>
+    </div>
+    <h2>Faltan</h2>
+    <div id="contador"></div>
+  </section>
+  <div class="cenefa"></div>
+
+  <section class="claro" style="padding:40px 24px">
+    <div class="borde" style="left:0"></div>
+    <div class="borde" style="right:0;transform:scaleX(-1)"></div>
+    <div class="etiqueta lugar"><div>
+      <h2>Cuándo y dónde</h2>
+      <p><b>Martes 22 de diciembre</b><br>Recepción: 6:00 p. m.<br>Celebración: 8:00 p. m.</p>
+      <p style="margin-top:3cqw"><b>Casona Valdelirios</b><br>Jr. 28 de Julio 720</p>
+      <div><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/nwKpiEKvhmstMvBZA">Ver mapa</a><button class="btn" id="agendar">Agendar</button></div>
+    </div></div>
+  </section>
+  <div class="cenefa"></div>
+
+  <section class="vino" style="padding:70px 8px 40px">
+    <img class="deco mece" src="img/llave.webp" alt="" style="right:6px;top:14px;width:17%">
+    <div class="etiqueta pasee"><div>
+      <h2>Pase de entrada</h2>
+      <p>Agradecemos confirmes asistencia antes del 15 de diciembre.</p>
+      <form id="fConfirma">
+        <input name="nombre" placeholder="Tu nombre o familia" required maxlength="80">
+        <select name="asiste"><option>Sí asistiré</option><option>No podré asistir</option></select>
+        <input name="personas" type="number" min="0" max="15" value="1" aria-label="Número de personas">
+        <button class="btn">Confirmar</button>
+        <p class="aviso"></p>
+      </form>
+    </div></div>
+  </section>
+
+  <section class="claro" style="padding:120px 12px 20px">
+    <img class="deco mece" src="img/mono.webp" alt="" style="left:50%;margin-left:-55px;top:-4px;width:110px">
+    <h2>Libro de firmas</h2>
+    <div class="escena-libro" id="libro">
+      <div class="carta-movil"><img src="img/tarjeta.webp" alt=""><div class="pagina" id="pagina"></div></div>
+      <img class="mano-libro" src="img/mano.webp" alt="">
+    </div>
+    <button class="btn" id="antes" aria-label="Página anterior">‹</button>
+    <span id="num"></span>
+    <button class="btn" id="despues" aria-label="Página siguiente">›</button>
+    <form id="fFirma" style="padding-bottom:110px">
+      <input name="nombre" placeholder="Tu nombre" required maxlength="60">
+      <textarea name="mensaje" rows="3" placeholder="Tu dedicatoria para Jerusa" required maxlength="140"></textarea>
+      <button class="btn">Firmar el libro</button>
+      <p class="aviso"></p>
+    </form>
+    <img class="deco flota" src="img/libros.webp" alt="" style="left:8px;bottom:8px;width:40%">
+    <img class="deco mece" src="img/pluma.webp" alt="" style="right:18px;bottom:6px;height:120px;transform:rotate(16deg)">
+  </section>
+  <div class="cenefa"></div>
+
+  <section class="vino">
+    <img class="deco mece" src="img/lazo.webp" alt="" style="left:50%;margin-left:-55px;top:14px;width:110px">
+    <div style="height:110px"></div>
+    <button class="btn" id="cerrar">Cerrar invitación</button>
+  </section>
+
+  <section id="album" class="vino oculto" style="min-height:100vh">
+    <img class="adorno mece" src="img/lazo.webp" alt="">
+    <h2>El álbum de Jerusa</h2>
+    <p>Toca un recuadro para subir tus fotos y videos</p>
+    <input id="archivos" type="file" accept="image/*,video/*" multiple hidden>
+    <p class="aviso" id="estado"></p>
+    <div id="galeria"></div>
+    <div id="paginas">
+      <button class="btn" id="pAntes" aria-label="Página anterior">‹</button>
+      <span id="pNum"></span>
+      <button class="btn" id="pDespues" aria-label="Página siguiente">›</button>
+    </div>
+    <button class="btn" id="subirMas">＋ Subir fotos o videos</button>
+    <button class="btn" id="actualizar">Ver fotos nuevas</button>
+    <a class="btn oculto" id="gfotos" target="_blank" rel="noopener">Ver en Google Fotos</a>
+    <button class="btn" id="volver">Volver a la invitación</button>
+  </section>
+</main>
+
+<div id="visor" class="pantalla oculto"><div id="vcont" style="display:contents"></div><div><button class="btn oculto" id="vborrar">Eliminar</button><button class="btn" id="vcerrar">Cerrar</button></div></div>
+
+<script src="config.js"></script>
+<script src="comun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
